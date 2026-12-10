@@ -1,0 +1,10 @@
+{
+  "name": "multi-repo-review-local",
+  "interface": {"displayName": "Multi Repo Review Local"},
+  "plugins": [{
+    "name": "multi-repo-review",
+    "source": {"source": "local", "path": "./"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Developer Tools"
+  }]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "multi-repo-review",
+  "version": "0.1.0",
+  "description": "Discover independent Git worktrees and inspect read-only differences in one workspace.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Multi Repo Review",
+        "shortDescription": "统一查看工作区内多个 Git 仓库的只读差异",
+        "category": "Developer Tools",
+        "capabilities": ["Read"],
+        "defaultPrompt": ["打开当前工作区的多仓库变更面板"]
+      }
+    }
+  }
+}

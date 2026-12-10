@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi Repo Review</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div><span class="eyebrow">WORKSPACE / READ ONLY</span><h1>Multi Repo Review <span class="badge">0.1</span></h1></div><div class="actions"><button id="settings-button">扫描设置</button><button id="refresh" class="primary">刷新工作区</button><button id="cancel" hidden>取消扫描</button></div></header>
+<div id="host" class="host"></div>
+<section id="settings" hidden>
+  <div class="settings-grid"><label>扫描根路径 · 每行一个<textarea id="roots" rows="3" spellcheck="false"></textarea></label><label>手动补充仓库路径 · 每行一个<textarea id="manual" rows="3" spellcheck="false"></textarea></label><label>排除目录或 glob · 每行一个<textarea id="excludes" rows="3" spellcheck="false"></textarea></label></div>
+  <div class="budgets"><label>最大深度<input id="depth" type="number" min="0" max="100" value="12"></label><label>目录预算<input id="directories" type="number" min="1" max="200000" value="30000"></label><label>条目预算<input id="entries" type="number" min="1" max="2000000" value="200000"></label><label>秒数预算<input id="seconds" type="number" min="0.01" max="300" value="30" step="0.01"></label><label class="check"><input id="symlinks" type="checkbox">跟随符号链接（可跨出根路径）</label><button id="apply-settings">应用并扫描</button></div>
+  <p class="muted">父仓库的忽略规则不限制仓库发现。排除、深度、预算和权限会影响覆盖范围。Git 对象数据库不参与扫描。</p>
+</section>
+<div id="scan-status" role="status" aria-live="polite">准备读取工作区…</div>
+<details id="coverage"><summary>扫描覆盖详情</summary><pre id="coverage-detail">尚未扫描</pre></details>
+<div id="load-status" class="host" role="status" aria-live="polite"></div>
+<main>
+ <aside><div class="sidebar-tools"><input id="search" type="search" placeholder="搜索文件路径或仓库" aria-label="搜索文件路径或仓库"><select id="filter" aria-label="文件状态过滤"><option value="all">全部状态</option><option value="A">新增</option><option value="M">修改</option><option value="D">删除</option><option value="R">重命名</option><option value="?">未跟踪</option></select></div><div id="repositories"></div></aside>
+ <article>
+  <section id="comparison-controls" hidden><div class="repo-title"><h2 id="repo-name"></h2><span id="branch" class="badge"></span></div><div id="repo-path" class="path"></div>
+   <form id="compare-form"><label>比较范围<select id="mode"><option value="unstaged">未暂存（含未跟踪）</option><option value="staged">已暂存</option><option value="commit">指定提交</option><option value="base">基准 → 当前 HEAD</option></select></label><label id="reference-label" hidden>提交或基准<input id="reference" spellcheck="false" placeholder="当前仓库中的提交号或引用"></label><button class="primary" type="submit">载入比较</button></form>
+   <div id="direction" class="direction"></div><p class="muted" id="scope-note"></p>
+  </section>
+  <div id="message" role="status">扫描完成后选择仓库查看差异。</div>
+  <section id="file-section" hidden><div class="file-heading"><h3 id="file-name"></h3><button id="reload-file">刷新此文件</button></div><div id="diff-note" role="status"></div><div id="diff-scroll"><table id="diff"><tbody></tbody></table></div><div class="diff-actions"><button id="more-lines" hidden>显示更多行</button><button id="more-bytes" hidden>按需读取至 2 MB</button></div></section>
+ </article>
+</main>
+<footer><span>只读查看 · 不执行 Git 写操作</span><span>工作区变更包含所有来源；不代表当前聊天的改动</span><button id="stop">停止本次查看服务</button></footer>
+</body></html>
